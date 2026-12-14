@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Search Console 所有権確認用タグをここへ貼り付け -->
-    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
-    <title>Pass Vault — ゼロ知識 パスワード &amp; TOTP 認証マネージャー</title>
+    <meta name="google-site-verification" content="IiwBQ_J-IJK1mRcBjnULzYyB13rzV0WHLwxkpjVJhNI" />
+    <title>Pass Vault — Zero-Knowledge Password &amp; TOTP Authenticator</title>
     <link rel="icon" type="image/png" href="./icon128.png" />
     <style>
       :root {
@@ -19,7 +18,7 @@
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "PingFang SC", "Microsoft YaHei", "Meiryo", sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.7;
@@ -27,7 +26,47 @@
       .container {
         max-width: 840px;
         margin: 0 auto;
-        padding: 48px 20px;
+        padding: 36px 20px 48px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+      }
+      .lang-switcher {
+        display: inline-flex;
+        gap: 4px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 4px;
+      }
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .lang-btn:hover {
+        color: var(--text);
+      }
+      .lang-btn[aria-pressed="true"] {
+        background: var(--primary);
+        color: #ffffff;
+      }
+      [data-lang-block] {
+        display: none;
+      }
+      body[data-lang="ja"] [data-lang-block="ja"],
+      body[data-lang="en"] [data-lang-block="en"],
+      body[data-lang="zh"] [data-lang-block="zh"] {
+        display: block;
       }
       .hero {
         display: flex;
@@ -40,6 +79,7 @@
         height: 72px;
         border-radius: 16px;
         border: 1px solid var(--border);
+        flex-shrink: 0;
       }
       h1 { margin: 0; font-size: 32px; }
       .tagline { color: var(--muted); margin-top: 4px; }
@@ -69,6 +109,12 @@
         margin: 28px 0;
         font-size: 14px;
       }
+      code {
+        background: var(--bg);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
       footer {
         margin-top: 48px;
         padding-top: 20px;
@@ -84,57 +130,211 @@
       a:hover { text-decoration: underline; }
     </style>
   </head>
-  <body>
+  <body data-lang="ja">
     <main class="container">
-      <header class="hero">
-        <img src="./icon128.png" alt="Pass Vault Icon" />
-        <div>
-          <h1>Pass Vault</h1>
-          <div class="tagline">ゼロ知識暗号化・個人 Google Drive 同期対応のパスワード &amp; TOTP 認証拡張機能（Chrome / Edge）</div>
+      <div class="topbar">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="true">JP</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">CN</button>
         </div>
-      </header>
-
-      <div class="notice">
-        <strong>ゼロサーバー・ゼロ個人情報設計:</strong>
-        Pass Vault は開発者側サーバーを一切持たず、利用者の個人情報を収集・保有しません。すべての資格情報と TOTP シークレットキーは端末内で
-        <strong>AES-256-GCM（PBKDF2-HMAC-SHA256 600,000回＋エンベロープ暗号化）</strong>
-        により暗号化され、利用者自身の Google Drive アプリ専用領域（<code>appDataFolder</code>）との間でのみ直接同期されます。
       </div>
 
-      <section class="grid">
-        <div class="card">
-          <h2>パスワード &amp; TOTP 統合管理</h2>
-          <p>ログインID・パスワード・RFC 6238 準拠の TOTP（6桁／8桁、SHA-1/256/512）を1つの Vault で一元管理します。</p>
-        </div>
-        <div class="card">
-          <h2>安全なフォーム自動入力</h2>
-          <p>Public Suffix List 準拠のドメイン一致検証と HTTPS 限定チェックにより、フィッシングサイトへの誤注入を防ぎつつワンクリック自動入力を行います。</p>
-        </div>
-        <div class="card">
-          <h2>Google Drive 最小権限同期</h2>
-          <p><code>drive.appdata</code> スコープのみを使用し、マイドライブの通常ファイルやメールアドレス・プロフィール情報には一切アクセスしません。</p>
-        </div>
-        <div class="card">
-          <h2>リカバリーキーによる安心復元</h2>
-          <p>128-bit 乱数のオフライン保管用リカバリーキーにより、マスターパスワード紛失時もゼロ知識のまま再設定が可能です（使用時自動ローテーション）。</p>
-        </div>
-      </section>
+      <!-- 日本語 -->
+      <div data-lang-block="ja">
+        <header class="hero">
+          <img src="./icon128.png" alt="Pass Vault Icon" />
+          <div>
+            <h1>Pass Vault</h1>
+            <div class="tagline">ゼロ知識暗号化・個人 Google Drive 同期対応のパスワード &amp; TOTP 認証拡張機能（Chrome / Edge）</div>
+          </div>
+        </header>
 
-      <section class="card">
-        <h2>English Summary (for Google OAuth Verification)</h2>
-        <p>
-          <strong>Pass Vault</strong> is a zero-knowledge password manager and RFC 6238 TOTP authenticator browser extension for Chrome and Edge.
-          All vault data is encrypted locally on the user's device using AES-256-GCM and PBKDF2-HMAC-SHA256 (600,000 iterations) before being stored exclusively in the user's own Google Drive hidden application folder (<code>https://www.googleapis.com/auth/drive.appdata</code>).
-          Pass Vault operates with zero developer servers and does not collect, store, or transmit any personal information.
-        </p>
-      </section>
-
-      <footer>
-        <div>&copy; Pass Vault</div>
-        <div>
-          <a href="./privacy.html">プライバシーポリシー / Privacy Policy</a>
+        <div class="notice">
+          <strong>ゼロサーバー・ゼロ個人情報設計:</strong>
+          Pass Vault は開発者側サーバーを一切持たず、利用者の個人情報を収集・保有しません。すべての資格情報と TOTP シークレットキーは端末内で
+          <strong>AES-256-GCM（PBKDF2-HMAC-SHA256 600,000回＋エンベロープ暗号化）</strong>
+          により暗号化され、利用者自身の Google Drive アプリ専用領域（<code>appDataFolder</code>）との間でのみ直接同期されます。
         </div>
-      </footer>
+
+        <section class="grid">
+          <div class="card">
+            <h2>パスワード &amp; TOTP 統合管理</h2>
+            <p>ログインID・パスワード・RFC 6238 準拠の TOTP（6桁／8桁、SHA-1/256/512、Base32／Hex）を1つの Vault で一元管理します。</p>
+          </div>
+          <div class="card">
+            <h2>安全なフォーム自動入力</h2>
+            <p>Public Suffix List 準拠のドメイン一致検証と HTTPS 限定チェックにより、フィッシングサイトへの誤注入を防ぎつつ安全に自動入力を行います。</p>
+          </div>
+          <div class="card">
+            <h2>Google Drive 最小権限同期</h2>
+            <p><code>drive.appdata</code> スコープのみを使用し、マイドライブの通常ファイルやメールアドレス・プロフィール情報には一切アクセスしません。</p>
+          </div>
+          <div class="card">
+            <h2>リカバリーキーによる安心復元</h2>
+            <p>128-bit 乱数のオフライン保管用リカバリーキーにより、マスターパスワード紛失時もゼロ知識のまま再設定が可能です（使用時自動ローテーション）。</p>
+          </div>
+        </section>
+
+        <footer>
+          <div>&copy; Pass Vault</div>
+          <div>
+            <a href="./privacy.html?lang=ja">プライバシーポリシー</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- English -->
+      <div data-lang-block="en" lang="en">
+        <header class="hero">
+          <img src="./icon128.png" alt="Pass Vault Icon" />
+          <div>
+            <h1>Pass Vault</h1>
+            <div class="tagline">Zero-Knowledge Password Manager &amp; RFC 6238 TOTP Authenticator Extension (Chrome / Edge)</div>
+          </div>
+        </header>
+
+        <div class="notice">
+          <strong>Zero-Server, Zero-Personal-Data Architecture:</strong>
+          Pass Vault operates with zero developer-managed servers and does not collect, store, or transmit any personal information.
+          All credentials and TOTP secrets are encrypted locally on your device using
+          <strong>AES-256-GCM (PBKDF2-HMAC-SHA256, 600,000 iterations + envelope encryption)</strong>
+          and synced directly only with your own hidden Google Drive application folder (<code>appDataFolder</code>).
+        </div>
+
+        <section class="grid">
+          <div class="card">
+            <h2>Unified Password &amp; TOTP Management</h2>
+            <p>Manage login IDs, passwords, and RFC 6238 TOTP codes (6/8 digits, SHA-1/256/512, Base32/Hex) together in a single encrypted vault.</p>
+          </div>
+          <div class="card">
+            <h2>Phishing-Resistant Autofill</h2>
+            <p>Strict Public Suffix List domain matching and HTTPS-only enforcement prevent credential injection on phishing sites while keeping sign-in effortless.</p>
+          </div>
+          <div class="card">
+            <h2>Least-Privilege Google Drive Sync</h2>
+            <p>Requests only the non-sensitive <code>https://www.googleapis.com/auth/drive.appdata</code> scope. Regular Drive files, email address, and profile data are never accessed.</p>
+          </div>
+          <div class="card">
+            <h2>Zero-Knowledge Recovery Key</h2>
+            <p>An offline 128-bit recovery key lets you reset a forgotten master password locally without relying on any server, with automatic key rotation after use.</p>
+          </div>
+        </section>
+
+        <footer>
+          <div>&copy; Pass Vault</div>
+          <div>
+            <a href="./privacy.html?lang=en">Privacy Policy</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- 中文 (简体) -->
+      <div data-lang-block="zh" lang="zh-CN">
+        <header class="hero">
+          <img src="./icon128.png" alt="Pass Vault Icon" />
+          <div>
+            <h1>Pass Vault</h1>
+            <div class="tagline">零知识加密、支持个人 Google Drive 同步的密码与 TOTP 身份验证器扩展（Chrome / Edge）</div>
+          </div>
+        </header>
+
+        <div class="notice">
+          <strong>零服务器、零个人信息设计：</strong>
+          Pass Vault 不设任何开发者服务器，不收集、不存储、不传输任何个人数据。所有账号密码与 TOTP 密钥均仅在您的本地设备中通过
+          <strong>AES-256-GCM（PBKDF2-HMAC-SHA256 600,000 次迭代 + 信封加密）</strong>
+          进行加密，且仅与您本人 Google Drive 的应用专用隐藏目录（<code>appDataFolder</code>）直接同步。
+        </div>
+
+        <section class="grid">
+          <div class="card">
+            <h2>密码与 TOTP 一体化管理</h2>
+            <p>在同一个加密保险库中统一管理登录账号、密码及符合 RFC 6238 标准的 TOTP 验证码（支持 6/8 位、SHA-1/256/512、Base32/Hex）。</p>
+          </div>
+          <div class="card">
+            <h2>防钓鱼安全自动填充</h2>
+            <p>基于 Public Suffix List 的严格域名匹配与仅限 HTTPS 校验，在防止向钓鱼网站误填凭据的同时提供便捷的自动填充体验。</p>
+          </div>
+          <div class="card">
+            <h2>Google Drive 最小权限同步</h2>
+            <p>仅申请非敏感的 <code>drive.appdata</code> 权限，绝不访问您的常规云端文件、电子邮箱或个人资料信息。</p>
+          </div>
+          <div class="card">
+            <h2>零知识恢复密钥</h2>
+            <p>通过离线保存的 128 位随机恢复密钥，即使忘记主密码也可在本地零知识重置（使用后自动轮换密钥）。</p>
+          </div>
+        </section>
+
+        <footer>
+          <div>&copy; Pass Vault</div>
+          <div>
+            <a href="./privacy.html?lang=zh">隐私政策</a>
+          </div>
+        </footer>
+      </div>
     </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "pass_vault_site_lang";
+        var VALID = ["ja", "en", "zh"];
+        var TITLES = {
+          ja: "Pass Vault — ゼロ知識 パスワード & TOTP 認証マネージャー",
+          en: "Pass Vault — Zero-Knowledge Password & TOTP Authenticator",
+          zh: "Pass Vault — 零知识密码与 TOTP 身份验证器"
+        };
+
+        function normalizeLang(v) {
+          if (!v) return null;
+          var s = String(v).toLowerCase();
+          if (s === "jp" || s.indexOf("ja") === 0) return "ja";
+          if (s === "cn" || s.indexOf("zh") === 0) return "zh";
+          if (s.indexOf("en") === 0) return "en";
+          return null;
+        }
+
+        function detectInitialLang() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var q = normalizeLang(params.get("lang"));
+            if (q) return q;
+          } catch (_) {}
+          try {
+            var saved = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+            if (saved) return saved;
+          } catch (_) {}
+          return normalizeLang(navigator.language) || "ja";
+        }
+
+        function applyLang(lang, persist) {
+          if (VALID.indexOf(lang) === -1) lang = "ja";
+          document.body.setAttribute("data-lang", lang);
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+          document.title = TITLES[lang];
+          var buttons = document.querySelectorAll("[data-set-lang]");
+          for (var i = 0; i < buttons.length; i++) {
+            var btn = buttons[i];
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang ? "true" : "false");
+          }
+          if (persist) {
+            try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+            try {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", lang);
+              window.history.replaceState(null, "", url.toString());
+            } catch (_) {}
+          }
+        }
+
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () {
+            applyLang(this.getAttribute("data-set-lang"), true);
+          });
+        }
+
+        applyLang(detectInitialLang(), false);
+      })();
+    </script>
   </body>
 </html>
