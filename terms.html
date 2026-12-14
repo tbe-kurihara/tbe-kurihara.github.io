@@ -85,11 +85,19 @@
         padding: 2px 6px;
         border-radius: 6px;
         font-size: 13px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
       }
       a { color: #60a5fa; text-decoration: none; }
       a:hover { text-decoration: underline; }
       .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
     </style>
+    <noscript>
+      <style>
+        [data-lang-block] { display: block !important; }
+        .lang-switcher { display: none !important; }
+      </style>
+    </noscript>
   </head>
   <body data-lang="ja">
     <main class="container">
@@ -107,7 +115,7 @@
       </div>
 
       <!-- 日本語 -->
-      <article class="card" data-lang-block="ja">
+      <article class="card" data-lang-block="ja" lang="ja">
         <h1>利用規約（Pass Vault）</h1>
         <div class="meta">最終更新日: 2026-12-15</div>
         <p>
@@ -299,6 +307,17 @@
         }
 
         applyLang(detectInitialLang(), false);
+        window.addEventListener("pageshow", function (event) {
+          if (!event.persisted) return;
+          try {
+            var saved = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+            if (saved) {
+              applyLang(saved, false);
+              return;
+            }
+          } catch (_) {}
+          applyLang(detectInitialLang(), false);
+        });
       })();
     </script>
   </body>

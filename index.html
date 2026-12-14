@@ -114,6 +114,8 @@
         padding: 2px 6px;
         border-radius: 6px;
         font-size: 13px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
       }
       footer {
         margin-top: 48px;
@@ -129,6 +131,12 @@
       a { color: #60a5fa; text-decoration: none; }
       a:hover { text-decoration: underline; }
     </style>
+    <noscript>
+      <style>
+        [data-lang-block] { display: block !important; }
+        .lang-switcher { display: none !important; }
+      </style>
+    </noscript>
   </head>
   <body data-lang="ja">
     <main class="container">
@@ -141,7 +149,7 @@
       </div>
 
       <!-- 日本語 -->
-      <div data-lang-block="ja">
+      <div data-lang-block="ja" lang="ja">
         <header class="hero">
           <img src="./icon128.png" alt="Pass Vault Icon" />
           <div>
@@ -164,7 +172,7 @@
           </div>
           <div class="card">
             <h2>安全なフォーム自動入力</h2>
-            <p>Public Suffix List 準拠のドメイン一致検証と HTTPS 限定チェックにより、フィッシングサイトへの誤注入を防ぎつつ安全に自動入力を行います。</p>
+            <p>Public Suffix List 準拠のドメイン一致検証と HTTPS（およびローカル開発用 <code>localhost</code>）限定チェックにより、フィッシングサイトへの誤注入を防ぎつつ安全に自動入力を行います。</p>
           </div>
           <div class="card">
             <h2>Google Drive 最小権限同期</h2>
@@ -211,7 +219,7 @@
           </div>
           <div class="card">
             <h2>Phishing-Resistant Autofill</h2>
-            <p>Strict Public Suffix List domain matching and HTTPS-only enforcement prevent credential injection on phishing sites while keeping sign-in effortless.</p>
+            <p>Strict Public Suffix List domain matching and HTTPS-only enforcement (plus local development <code>localhost</code>) prevent credential injection on phishing sites while keeping sign-in effortless.</p>
           </div>
           <div class="card">
             <h2>Least-Privilege Google Drive Sync</h2>
@@ -257,7 +265,7 @@
           </div>
           <div class="card">
             <h2>防钓鱼安全自动填充</h2>
-            <p>基于 Public Suffix List 的严格域名匹配与仅限 HTTPS 校验，在防止向钓鱼网站误填凭据的同时提供便捷的自动填充体验。</p>
+            <p>基于 Public Suffix List 的严格域名匹配与仅限 HTTPS（及本地开发用 <code>localhost</code>）校验，在防止向钓鱼网站误填凭据的同时提供便捷的自动填充体验。</p>
           </div>
           <div class="card">
             <h2>Google Drive 最小权限同步</h2>
@@ -340,6 +348,17 @@
         }
 
         applyLang(detectInitialLang(), false);
+        window.addEventListener("pageshow", function (event) {
+          if (!event.persisted) return;
+          try {
+            var saved = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+            if (saved) {
+              applyLang(saved, false);
+              return;
+            }
+          } catch (_) {}
+          applyLang(detectInitialLang(), false);
+        });
       })();
     </script>
   </body>
