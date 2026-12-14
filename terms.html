@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>利用規約 / Terms of Service / 服务条款 — Pass Vault</title>
+    <link rel="icon" type="image/png" href="./icon128.png" />
+    <style>
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "PingFang SC", "Microsoft YaHei", "Meiryo", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.75;
+      }
+      .container {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 36px 20px 48px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .lang-switcher {
+        display: inline-flex;
+        gap: 4px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 4px;
+      }
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .lang-btn:hover {
+        color: var(--text);
+      }
+      .lang-btn[aria-pressed="true"] {
+        background: var(--primary);
+        color: #ffffff;
+      }
+      [data-lang-block] {
+        display: none;
+      }
+      body[data-lang="ja"] [data-lang-block="ja"],
+      body[data-lang="en"] [data-lang-block="en"],
+      body[data-lang="zh"] [data-lang-block="zh"] {
+        display: block;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+      h1 { margin-top: 0; font-size: 26px; }
+      h2 { font-size: 17px; color: #93c5fd; margin-top: 24px; }
+      p, li { font-size: 14px; color: #e2e8f0; }
+      code {
+        background: var(--bg);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      a { color: #60a5fa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    </style>
+  </head>
+  <body data-lang="ja">
+    <main class="container">
+      <div class="topbar">
+        <div>
+          <span data-lang-block="ja"><a href="./index.html?lang=ja">&larr; Pass Vault トップへ戻る</a></span>
+          <span data-lang-block="en"><a href="./index.html?lang=en">&larr; Back to Pass Vault Home</a></span>
+          <span data-lang-block="zh"><a href="./index.html?lang=zh">&larr; 返回 Pass Vault 首页</a></span>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="true">JP</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">CN</button>
+        </div>
+      </div>
+
+      <!-- 日本語 -->
+      <article class="card" data-lang-block="ja">
+        <h1>利用規約（Pass Vault）</h1>
+        <div class="meta">最終更新日: 2026-12-15</div>
+        <p>
+          本利用規約（以下「本規約」）は、ブラウザ拡張機能「Pass Vault」（以下「本アプリ」）の利用条件を定めるものです。
+          利用者は、本アプリをインストールまたは使用することにより、本規約に同意したものとみなされます。
+        </p>
+
+        <h2>1. ゼロ知識設計と利用者の管理責任</h2>
+        <ul>
+          <li>本アプリはゼロ知識・ゼロサーバー設計を採用しており、開発者は利用者のマスターパスワード、リカバリーキー、および保存された資格情報を一切保持・閲覧・復旧できません。</li>
+          <li>マスターパスワードおよびリカバリーキーの安全な保管・管理、ならびに定期的なバックアップは、すべて利用者自身の責任で行うものとします。</li>
+          <li>マスターパスワードとリカバリーキーの双方を紛失した場合、暗号化されたデータを復号することは技術的に不可能です。</li>
+        </ul>
+
+        <h2>2. Google Drive 連携および外部サービス</h2>
+        <ul>
+          <li>クラウド同期機能を利用する場合、暗号化済みデータ（<code>vault.enc</code>）は利用者自身の Google アカウントの Google Drive アプリ専用領域（<code>appDataFolder</code>）に保存されます。</li>
+          <li>Google アカウントおよび Google Drive の利用については、Google 社の定める利用規約およびポリシーに従うものとします。</li>
+        </ul>
+
+        <h2>3. 禁止事項</h2>
+        <ul>
+          <li>法令または公序良俗に違反する目的で本アプリを使用する行為</li>
+          <li>第三者の資格情報を不正に取得・悪用する行為</li>
+          <li>本アプリまたは連携先サービスに過度な負荷や妨害を与える行為</li>
+        </ul>
+
+        <h2>4. 免責事項・無保証</h2>
+        <ul>
+          <li>本アプリは「現状有姿（AS IS）」で提供され、特定目的への適合性、完全性、無停止性、不具合の不存在についていかなる保証も行いません。</li>
+          <li>本アプリの利用または利用不能、データの消失・破損、パスワードやリカバリーキーの紛失、外部サービス（Google Drive 等）の障害に起因して生じた一切の損害について、開発者は法令上許容される最大限の範囲で責任を負わないものとします。</li>
+        </ul>
+
+        <h2>5. 規約およびアプリの変更・終了</h2>
+        <p>
+          開発者は、必要に応じて事前の通知なく本アプリの機能変更・提供終了、または本規約の改定を行うことがあります。
+          改定後の規約は本ページに掲載された時点で効力を生じるものとします。
+        </p>
+
+        <p><a href="./privacy.html?lang=ja">プライバシーポリシーを確認する &rarr;</a></p>
+      </article>
+
+      <!-- English -->
+      <article class="card" data-lang-block="en" lang="en">
+        <h1>Terms of Service — Pass Vault</h1>
+        <div class="meta">Last Updated: December 15, 2026</div>
+        <p>
+          These Terms of Service ("Terms") govern your use of the <strong>Pass Vault</strong> browser extension ("the App").
+          By installing or using the App, you agree to be bound by these Terms.
+        </p>
+
+        <h2>1. Zero-Knowledge Architecture &amp; User Responsibility</h2>
+        <ul>
+          <li>Pass Vault is built on a zero-knowledge, zero-server architecture. The developer cannot access, view, reset, or recover your master password, recovery key, or encrypted vault data.</li>
+          <li>You are solely responsible for safeguarding your master password and offline recovery key, as well as maintaining backups of your important credentials.</li>
+          <li>If both your master password and recovery key are lost, your encrypted vault cannot be decrypted.</li>
+        </ul>
+
+        <h2>2. Google Drive Sync &amp; Third-Party Services</h2>
+        <ul>
+          <li>When cloud sync is enabled, your encrypted vault file (<code>vault.enc</code>) is stored exclusively in your own Google Drive hidden application data folder (<code>appDataFolder</code>).</li>
+          <li>Your use of Google accounts and Google Drive is subject to Google's applicable terms of service and policies.</li>
+        </ul>
+
+        <h2>3. Prohibited Uses</h2>
+        <ul>
+          <li>Using the App for any unlawful purpose or in violation of applicable laws.</li>
+          <li>Using the App to unlawfully obtain, store, or misuse credentials belonging to third parties.</li>
+          <li>Interfering with or disrupting the App or connected third-party services.</li>
+        </ul>
+
+        <h2>4. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <ul>
+          <li>The App is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied.</li>
+          <li>To the maximum extent permitted by applicable law, the developer shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use or inability to use the App, including data loss, forgotten passwords or recovery keys, or third-party service outages.</li>
+        </ul>
+
+        <h2>5. Modifications &amp; Discontinuation</h2>
+        <p>
+          The developer may update, modify, or discontinue the App or revise these Terms at any time without prior notice.
+          Revised Terms take effect upon publication on this page.
+        </p>
+
+        <p><a href="./privacy.html?lang=en">Read Privacy Policy &rarr;</a></p>
+      </article>
+
+      <!-- 中文 (简体) -->
+      <article class="card" data-lang-block="zh" lang="zh-CN">
+        <h1>服务条款（Pass Vault）</h1>
+        <div class="meta">最后更新日期：2026-12-15</div>
+        <p>
+          本服务条款（以下简称“本条款”）规定了浏览器扩展程序“Pass Vault”（以下简称“本应用”）的使用条件。
+          安装或使用本应用即表示您同意遵守本条款。
+        </p>
+
+        <h2>1. 零知识架构与用户管理责任</h2>
+        <ul>
+          <li>本应用采用零知识、零服务器架构，开发者无法访问、查看、重置或恢复您的主密码、恢复密钥及已加密的保险库数据。</li>
+          <li>您需自行妥善保管主密码和离线恢复密钥，并负责重要凭据的备份。</li>
+          <li>若同时遗失主密码与恢复密钥，技术上将无法解密您的加密数据。</li>
+        </ul>
+
+        <h2>2. Google Drive 同步与第三方服务</h2>
+        <ul>
+          <li>启用云端同步后，加密保险库文件（<code>vault.enc</code>）仅保存在您本人 Google 账号的 Google Drive 应用专用隐藏目录（<code>appDataFolder</code>）中。</li>
+          <li>使用 Google 账号与 Google Drive 须遵守 Google 的相关服务条款与政策。</li>
+        </ul>
+
+        <h2>3. 禁止行为</h2>
+        <ul>
+          <li>将本应用用于任何违法或违反公序良俗的用途。</li>
+          <li>非法获取、存储或滥用第三方账号凭据。</li>
+          <li>对本应用或相关联的第三方服务施加异常负载或进行干扰。</li>
+        </ul>
+
+        <h2>4. 免责声明</h2>
+        <ul>
+          <li>本应用按“现状（AS IS）”提供，不对其适用性、完整性、连续可用性或无缺陷作任何明示或默示担保。</li>
+          <li>在适用法律允许的最大范围内，对于因使用或无法使用本应用、数据丢失或损坏、忘记主密码或恢复密钥、以及外部服务（如 Google Drive）故障所导致的任何损失，开发者不承担赔偿责任。</li>
+        </ul>
+
+        <h2>5. 条款变更与服务调整</h2>
+        <p>
+          开发者可根据需要随时修改、中止或终止本应用功能，或修订本条款，恕不另行通知。
+          修订后的条款自本页面公布之日起生效。
+        </p>
+
+        <p><a href="./privacy.html?lang=zh">查看隐私政策 &rarr;</a></p>
+      </article>
+    </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "pass_vault_site_lang";
+        var VALID = ["ja", "en", "zh"];
+        var TITLES = {
+          ja: "利用規約 — Pass Vault",
+          en: "Terms of Service — Pass Vault",
+          zh: "服务条款 — Pass Vault"
+        };
+
+        function normalizeLang(v) {
+          if (!v) return null;
+          var s = String(v).toLowerCase();
+          if (s === "jp" || s.indexOf("ja") === 0) return "ja";
+          if (s === "cn" || s.indexOf("zh") === 0) return "zh";
+          if (s.indexOf("en") === 0) return "en";
+          return null;
+        }
+
+        function detectInitialLang() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var q = normalizeLang(params.get("lang"));
+            if (q) return q;
+          } catch (_) {}
+          try {
+            var saved = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+            if (saved) return saved;
+          } catch (_) {}
+          return normalizeLang(navigator.language) || "ja";
+        }
+
+        function applyLang(lang, persist) {
+          if (VALID.indexOf(lang) === -1) lang = "ja";
+          document.body.setAttribute("data-lang", lang);
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+          document.title = TITLES[lang];
+          var buttons = document.querySelectorAll("[data-set-lang]");
+          for (var i = 0; i < buttons.length; i++) {
+            var btn = buttons[i];
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang ? "true" : "false");
+          }
+          if (persist) {
+            try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+            try {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", lang);
+              window.history.replaceState(null, "", url.toString());
+            } catch (_) {}
+          }
+        }
+
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () {
+            applyLang(this.getAttribute("data-set-lang"), true);
+          });
+        }
+
+        applyLang(detectInitialLang(), false);
+      })();
+    </script>
+  </body>
+</html>
